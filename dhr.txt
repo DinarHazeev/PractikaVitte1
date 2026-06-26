@@ -1,0 +1,99 @@
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import sys
+
+n_points = 20  # Количество точек
+random_numbers = np.random.randint(-10000, 10000, 1000)
+series = pd.Series(random_numbers)
+print(series)
+min_a = series.min()
+print(min_a)
+
+value_counts = series.value_counts()
+duplicates_total = value_counts[value_counts > 1].sum()
+print(duplicates_total)
+
+max_a = series.max()
+print(max_a)
+
+sum_a = series.sum()
+print(sum_a)
+
+std_deviation = series.std()
+print(std_deviation)
+
+plt.figure(figsize=(10, 5))
+plt.plot(series.index, series.values, color="blue", linewidth=1)
+plt.title("Линейный график данных")
+plt.xlabel("Индекс элемента")
+plt.ylabel("Значение")
+plt.grid(True, alpha=0.3)
+plt.show()
+
+series_rounded = series.round(-2)
+plt.figure(figsize=(10, 5))
+series_rounded.hist(bins=30, color="lightgreen", edgecolor="black", alpha=0.7)
+plt.title("Гистограмма данных (значения округлены до сотен)")
+plt.xlabel("Диапазон значений (округлено до сотен)")
+plt.ylabel("Частота")
+plt.grid(True, alpha=0.3)
+plt.show()
+
+df = series.to_frame(name="Без сортировки")
+# Столбцы по возрастанию
+df["По возрастанию"] = sorted(series)
+
+# Столбцы  по убыванию
+df["По убыванию"] = sorted(series, reverse=True)
+plt.figure(figsize=(12, 6))
+
+# График отсортированных значений по возрастанию
+plt.plot(
+    df.index,
+    df["По возрастанию"],
+    label='По возрастанию',
+    color='blue',
+    linewidth=2,
+    marker='o'
+)
+
+# График отсортированных значений по убыванию
+plt.plot(
+    df.index,
+    df["По убыванию"],
+    label='По убыванию',
+    color='red',
+    linewidth=2,
+    marker='s'
+)
+
+# Настройка внешнего вида графика
+plt.title('Сравнение отсортированных значений', fontsize=16, fontweight='bold')
+plt.xlabel('Индекс', fontsize=12)
+plt.ylabel('Значение', fontsize=12)
+plt.legend(fontsize=12)
+plt.grid(True, alpha=0.3)
+plt.tight_layout()  # Автоматически корректирует отступы
+plt.show()
+
+
+def save_current_script(output_filename):
+    """Сохраняет текущий скрипт в указанный файл"""
+    with open(sys.argv[0], 'r', encoding='utf-8') as source_file:
+        current_code = source_file.read()
+
+    with open(output_filename, 'w', encoding='utf-8') as target_file:
+        target_file.write(current_code)
+    print(f"Текущий скрипт сохранён как '{output_filename}'")
+
+
+# Вызов функции для сохранения
+save_current_script('dhr.txt')
+
+print("Результаты анализа сохранены в файл 'dhr.txt'")
+
+
+
+
+
